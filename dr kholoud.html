@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>د. … | أخصائية تغذية علاجية</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg2:#0e1b2f;
+      --card:#0f1f35cc;
+      --txt:#f6f8ff;
+      --muted:#c9d2ff;
+      --brand:#47d18c;
+      --brand2:#7cf0b7;
+      --line:#ffffff22;
+      --warn:#ffd27a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(900px 500px at 15% 10%, #47d18c22, transparent 60%),
+        radial-gradient(800px 500px at 85% 15%, #7cf0b722, transparent 60%),
+        linear-gradient(160deg,var(--bg),var(--bg2));
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:26px 16px 70px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px 14px; border:1px solid var(--line); border-radius:16px;
+      background:#ffffff0d; backdrop-filter: blur(10px);
+      position:sticky; top:10px; z-index:10;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800;
+      letter-spacing:.2px;
+    }
+    .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand2));}
+    .links{display:flex; gap:10px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+    .links a{padding:8px 10px; border-radius:12px; text-decoration:none}
+    .links a:hover{background:#ffffff10}
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .btn{
+      border:none; cursor:pointer; border-radius:14px; padding:10px 12px;
+      font-weight:800; font-size:14px; transition:.15s transform,.15s filter;
+    }
+    .btnPrimary{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#052012;}
+    .btnGhost{background:#ffffff12; color:var(--txt); border:1px solid var(--line);}
+    .btn:hover{transform: translateY(-1px); filter:brightness(1.05);}
+
+    .hero{
+      margin-top:18px;
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px;
+      box-shadow: 0 20px 60px #00000055;
+      backdrop-filter: blur(12px);
+    }
+    h1{margin:4px 0 8px; font-size:40px; line-height:1.15}
+    @media (max-width:900px){h1{font-size:32px}}
+    .sub{margin:0;color:var(--muted); line-height:1.85}
+    .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .pill{
+      border:1px solid var(--line);
+      background:#ffffff0c;
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+    @media (max-width:900px){.grid3{grid-template-columns:1fr}}
+    .item{
+      border:1px solid var(--line);
+      background:#ffffff0b;
+      border-radius:18px;
+      padding:14px;
+    }
+    .item b{display:block; margin-bottom:6px}
+    .item p{margin:0; color:var(--muted); line-height:1.8; font-size:14px}
+
+    h2{margin:0 0 10px; font-size:20px}
+    .section{margin-top:14px}
+
+    .priceGrid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    @media (max-width:900px){.priceGrid{grid-template-columns:1fr}}
+    .price{
+      border:1px solid var(--line);
+      background:#ffffff0b;
+      border-radius:18px;
+      padding:14px;
+    }
+    .price .tag{display:inline-block; font-size:12px; padding:6px 8px; border-radius:999px;
+      background:#47d18c22; border:1px solid #47d18c55; color:#bff7dd;
+    }
+    .price h3{margin:10px 0 6px}
+    .price ul{margin:8px 0 0; padding:0 18px; color:var(--muted); line-height:1.9; font-size:14px}
+    .price .row{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px}
+    .price .money{font-weight:900; font-size:18px}
+    .muted{color:var(--muted)}
+
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width:900px){.two{grid-template-columns:1fr}}
+    label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#00000022;
+      color:var(--txt);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .note{
+      border:1px dashed #ffffff2b;
+      background:#0000001f;
+      padding:12px 12px;
+      border-radius:16px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:13px;
+    }
+    .warn{color:var(--warn); font-weight:800}
+
+    .faq details{
+      border:1px solid var(--line);
+      background:#ffffff0b;
+      border-radius:16px;
+      padding:12px 12px;
+      margin-bottom:10px;
+    }
+    .faq summary{cursor:pointer; font-weight:800}
+    .footer{margin-top:14px; text-align:center; color:#c9d2ff88; font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>د. <span id="docNameNav">…</span> | تغذية علاجية</span>
+      </div>
+
+      <div class="links">
+        <a href="#services">الخدمات</a>
+        <a href="#plans">الباقات</a>
+        <a href="#samples">نماذج جداول</a>
+        <a href="#booking">حجز جلسة</a>
+        <a href="#center">المركز</a>
+        <a href="#faq">أسئلة</a>
+      </div>
+
+      <div class="cta">
+        <a class="btn btnGhost" id="waTop" target="_blank" rel="noreferrer">واتساب</a>
+        <a class="btn btnPrimary" href="#booking">احجزي الآن</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="card">
+        <div class="pill">متابعة + أنظمة + جداول أكل</div>
+        <h1>د. <span id="docName">…</span> — <span style="color:var(--brand2)">أخصائية تغذية</span></h1>
+        <p class="sub">
+          متابعة شخصية مبنية على حالتك وأهدافك: نزول وزن، زيادة وزن، تغذية علاجية،
+          تغذية رياضيين، حمل ورضاعة… مع <b>جدول أكل واضح</b> وتعديل أسبوعي حسب النتائج.
+        </p>
+
+        <div class="badges">
+          <div class="pill">📍 <span id="centerName">مركز …</span></div>
+          <div class="pill">⏰ <span id="workHours">يوميًا 2م–9م</span></div>
+          <div class="pill">✅ متابعة واتساب</div>
+          <div class="pill">📊 قياسات وتقييم</div>
+        </div>
+
+        <div class="grid3">
+          <div class="item">
+            <b>جلسة تقييم</b>
+            <p>قياسات + تحليل عادات الأكل + خطة بداية واضحة.</p>
+          </div>
+          <div class="item">
+            <b>جدول أكل عملي</b>
+            <p>بدائل + وصفات سريعة + توزيع وجبات يناسب يومك.</p>
+          </div>
+          <div class="item">
+            <b>متابعة مستمرة</b>
+            <p>تعديلات أسبوعية ودعم على واتساب حسب الباقة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>احجزي بسرعة</h2>
+        <p class="muted">اختاري وسيلة التواصل الأسرع:</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn btnPrimary" id="waHero" target="_blank" rel="noreferrer">حجز عبر واتساب</a>
+          <a class="btn btnGhost" href="#booking">حجز من الموقع</a>
+        </div>
+        <div style="margin-top:12px" class="note">
+          <span class="warn">تنبيه:</span> المحتوى إرشادي ولا يغني عن الكشف الطبي، خصوصًا لمرضى السكر/الضغط/الكُلى/الحمل.
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section card" id="services">
+      <h2>الخدمات</h2>
+      <div class="grid3">
+        <div class="item"><b>نزول وزن</b><p>خطة سعرات + سلوكيات + بدائل تناسب البيت والشغل.</p></div>
+        <div class="item"><b>زيادة وزن</b><p>رفع سعرات بشكل صحي مع توزيع بروتين ودهون.</p></div>
+        <div class="item"><b>تغذية علاجية</b><p>حسب الحالة: سكر/دهون/قولون… بالتنسيق مع الطبيب عند الحاجة.</p></div>
+        <div class="item"><b>تغذية رياضيين</b><p>بروتين/كارب/توقيت وجبات وتكميلات بشكل آمن.</p></div>
+        <div class="item"><b>حمل ورضاعة</b><p>نصائح آمنة + جدول غني بالعناصر المهمة.</p></div>
+        <div class="item"><b>سلوكيات وعادات</b><p>حلول للجوع العاطفي والالتزام والمناسبات.</p></div>
+      </div>
+    </div>
+
+    <!-- PLANS -->
+    <div class="section card" id="plans">
+      <h2>الباقات</h2>
+      <p class="muted">غيّر الأسعار/التفاصيل براحتك من الكود.</p>
+
+      <div class="priceGrid">
+        <div class="price">
+          <span class="tag">جلسة واحدة</span>
+          <h3>جلسة تقييم + خطة بداية</h3>
+          <ul>
+            <li>تقييم وقياسات</li>
+            <li>جدول 7 أيام + بدائل</li>
+            <li>متابعة 3 أيام واتساب</li>
+          </ul>
+          <div class="row">
+            <div class="money" id="p1">XXX جنيه</div>
+            <a class="btn btnPrimary" href="#booking">احجزي</a>
+          </div>
+        </div>
+
+        <div class="price">
+          <span class="tag">متابعة شهر</span>
+          <h3>4 أسابيع متابعة</h3>
+          <ul>
+            <li>تعديل أسبوعي للجدول</li>
+            <li>متابعة واتساب 5 أيام/أسبوع</li>
+            <li>بدائل ووصفات</li>
+          </ul>
+          <div class="row">
+            <div class="money" id="p2">XXX جنيه</div>
+            <a class="btn btnPrimary" href="#booking">احجزي</a>
+          </div>
+        </div>
+
+        <div class="price">
+          <span class="tag">3 شهور</span>
+          <h3>برنامج تغيير عادات</h3>
+          <ul>
+            <li>خطة مراحل</li>
+            <li>متابعة أقوى + دعم التزام</li>
+            <li>هدف واقعي ونتائج مستمرة</li>
+          </ul>
+          <div class="row">
+            <div class="money" id="p3">XXX جنيه</div>
+            <a class="btn btnPrimary" href="#booking">احجزي</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMPLES -->
+    <div class="section card" id="samples">
+      <h2>نماذج جداول أكل (للعرض)</h2>
+      <div class="two">
+        <div class="item">
+          <b>نموذج يومي</b>
+          <p>
+            فطار: بيض/جبنة + خضار + عيش مناسب<br>
+            سناك: فاكهة + مكسرات<br>
+            غدا: بروتين (فراخ/سمك) + رز/بطاطس + سلطة<br>
+            سناك: زبادي/لبن<br>
+            عشا: تونة/جبنة قريش + خضار<br>
+            <span class="muted">(يتم التعديل حسب الحالة)</span>
+          </p>
+        </div>
+        <div class="item">
+          <b>نظام أسبوعي</b>
+          <p>
+            كل يوم له بدائل: بروتين/كارب/خضار + وصفة سريعة.<br>
+            الهدف: التزام سهل من غير حرمان.<br>
+            <span class="muted">ممكن نضيف PDF للتحميل لاحقًا.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING -->
+    <div class="section card" id="booking">
+      <h2>حجز جلسة</h2>
+      <p class="muted">املأ البيانات — زر الإرسال هيجهّز رسالة واتساب تلقائيًا.</p>
+
+      <div class="two">
+        <div>
+          <label>الاسم</label>
+          <input id="name" placeholder="مثال: عبدالرحمن" />
+
+          <label>السن</label>
+          <input id="age" placeholder="مثال: 21" />
+
+          <label>الهدف</label>
+          <input id="goal" placeholder="نزول وزن / زيادة وزن / تغذية علاجية…" />
+
+          <label>ملاحظات</label>
+          <textarea id="notes" placeholder="أي أمراض/أدوية/مواعيد مناسبة…"></textarea>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btnPrimary" onclick="sendWA()">إرسال على واتساب</button>
+            <a class="btn btnGhost" id="waDirect" target="_blank" rel="noreferrer">فتح واتساب مباشرة</a>
+          </div>
+
+          <div style="margin-top:12px" class="note">
+            <b>سياسة بسيطة:</b> تأكيد الحجز حسب المواعيد المتاحة في المركز.
+          </div>
+        </div>
+
+        <div>
+          <div class="item">
+            <b>بيانات المركز</b>
+            <p>
+              الاسم: <span id="centerName2">مركز …</span><br>
+              العنوان: <span id="address">…</span><br>
+              المواعيد: <span id="workHours2">…</span><br>
+              الهاتف: <span id="phone">…</span>
+            </p>
+          </div>
+
+          <div class="item" style="margin-top:12px">
+            <b>خريطة</b>
+            <p class="muted">
+              (هنا نحط لينك Google Maps للمركز)
+            </p>
+            <a class="btn btnGhost" id="mapsBtn" target="_blank" rel="noreferrer">فتح الخريطة</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="section card" id="center">
+      <h2>لماذا تختاري المتابعة؟</h2>
+      <div class="grid3">
+        <div class="item"><b>نتائج قابلة للقياس</b><p>وزن/مقاسات/صور مقارنة.</p></div>
+        <div class="item"><b>بدائل مصرية</b><p>أكل بيت وشغل ومطاعم.</p></div>
+        <div class="item"><b>مرونة</b><p>نظام يناسب يومك مش العكس.</p></div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section card faq" id="faq">
+      <h2>أسئلة شائعة</h2>
+
+      <details>
+        <summary>هل لازم أعمل تحاليل؟</summary>
+        <div class="muted" style="margin-top:8px;line-height:1.8">
+          حسب الحالة. لو في أعراض أو تاريخ مرضي، ممكن نطلب تحاليل بالتنسيق مع الطبيب.
+        </div>
+      </details>
+
+      <details>
+        <summary>هل في حرمان؟</summary>
+        <div class="muted" style="margin-top:8px;line-height:1.8">
+          الهدف نظام عملي ومستدام ببدائل… مش حرمان.
+        </div>
+      </details>
+
+      <details>
+        <summary>هل المتابعة أونلاين؟</summary>
+        <div class="muted" style="margin-top:8px;line-height:1.8">
+          ممكن حضوري في المركز أو أونلاين حسب المتاح.
+        </div>
+      </details>
+    </div>
+
+    <div class="footer">
+      © <span id="year"></span> — د. <span id="docNameFoot">…</span> | تصميم بسيط وسريع
+    </div>
+  </div>
+
+  <script>
+    // ====== عدّل البيانات دي بس ======
+    const DOC_NAME = "خلود خالد";
+    const WHATSAPP_PHONE = "201000000000"; // بصيغة دولية: 20 + رقمك (بدون +)
+    const CENTER_NAME = "اسم المركز";
+    const ADDRESS = "العنوان بالتفصيل";
+    const WORK_HOURS = "السبت–الخميس 2م–9م";
+    const PHONE = "01000000000";
+    const MAPS_LINK = "https://maps.google.com/?q=Cairo"; // حط لينك خرائط المركز
+
+    const PRICES = { p1:"350 جنيه", p2:"900 جنيه", p3:"2200 جنيه" };
+    // ===============================
+
+    // Fill UI
+    document.getElementById("docName").textContent = DOC_NAME;
+    document.getElementById("docNameNav").textContent = DOC_NAME;
+    document.getElementById("docNameFoot").textContent = DOC_NAME;
+
+    document.getElementById("centerName").textContent = CENTER_NAME;
+    document.getElementById("centerName2").textContent = CENTER_NAME;
+
+    document.getElementById("address").textContent = ADDRESS;
+    document.getElementById("workHours").textContent = WORK_HOURS;
+    document.getElementById("workHours2").textContent = WORK_HOURS;
+    document.getElementById("phone").textContent = PHONE;
+
+    document.getElementById("mapsBtn").href = MAPS_LINK;
+
+    document.getElementById("p1").textContent = PRICES.p1;
+    document.getElementById("p2").textContent = PRICES.p2;
+    document.getElementById("p3").textContent = PRICES.p3;
+
+    const waBase = `https://wa.me/${WHATSAPP_PHONE}`;
+    document.getElementById("waTop").href = waBase;
+    document.getElementById("waHero").href = waBase;
+    document.getElementById("waDirect").href = waBase;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function sendWA(){
+      const name = document.getElementById("name").value.trim();
+      const age = document.getElementById("age").value.trim();
+      const goal = document.getElementById("goal").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      const msg =
+`مرحبًا دكتورة ${خلود}،
+عايز/عايزة أحجز جلسة تغذية.
+
+الاسم: ${name || "-"}
+السن: ${age || "-"}
+الهدف: ${goal || "-"}
+ملاحظات: ${notes || "-"}
+
+ممكن أقرب ميعاد متاح؟`;
+
+      const url = waBase + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
